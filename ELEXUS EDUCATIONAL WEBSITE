@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elexus Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { font-family: 'Outfit', sans-serif; }
+
+    .card-link {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-link:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .card-link:hover .card-icon {
+      transform: scale(1.1);
+    }
+    .card-icon {
+      transition: transform 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto bg-grid" style="background-color: #0f0f1a;"><!-- Decorative orbs -->
+   <div class="glow-orb" style="width:300px;height:300px;top:-50px;left:-80px;background:#6c3fd6;"></div>
+   <div class="glow-orb" style="width:250px;height:250px;bottom:10%;right:-60px;background:#e05297;"></div>
+   <div class="relative z-10 max-w-5xl mx-auto px-4 py-12 sm:py-16"><!-- Header -->
+    <header class="text-center mb-12 animate-in" style="animation-delay: 0.05s;">
+     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6" style="background: rgba(108,63,214,0.2); border: 1px solid rgba(108,63,214,0.3);"><i data-lucide="sparkles" style="width:14px;height:14px;color:#a78bfa;"></i> <span class="text-xs font-medium tracking-wider uppercase" style="color:#a78bfa;">Link Hub</span>
+     </div>
+     <h1 id="site-title" class="text-4xl sm:text-5xl font-800 tracking-tight mb-3" style="color: #f0edf6;">Elexus Hub</h1>
+     <p id="welcome-text" class="text-lg font-300" style="color: #8a839b;">All your projects and sites in one place</p>
+    </header><!-- Links Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="links-grid">
+    </div>
+    <footer class="text-center mt-14 animate-in" style="animation-delay: 0.9s;">
+     <p class="text-xs font-300" style="color:#4a4458;">Built with ✨ by Elexus</p>
+    </footer>
+   </div>
+  </div>
+  <script>
+    const links = [
+      { title: "Collection 67", desc: "Creative portfolio showcase", icon: "palette", color: "#6c3fd6", url: "https://elexus-collection67.my.canva.site/67" },
+      { title: "NetEdu", desc: "Educational resources hub", icon: "graduation-cap", color: "#3b82f6", url: "https://solarsystem34.my.canva.site/netedu" },
+      { title: "Dictionary", desc: "Word reference tool", icon: "book-open", color: "#10b981", url: "https://solarsystem34.my.canva.site/dictionary" },
+      { title: "Solar System App", desc: "Interactive space explorer", icon: "orbit", color: "#f59e0b", url: "https://solarsystem34.my.canva.site/untitled-app" },
+      { title: "Elexus Jarvis", desc: "Personal assistant site", icon: "bot", color: "#e05297", url: "https://elexusjarvis23.my.canva.site/" },
+      { title: "Jarvis App", desc: "Smart tools collection", icon: "cpu", color: "#ec4899", url: "https://elexusjarvis23.my.canva.site/untitled-app" },
+      { title: "Solar Elexus", desc: "Solar energy & science", icon: "sun", color: "#f97316", url: "https://solarelexus23.my.canva.site/" },
+      { title: "Elexus Books", desc: "Digital book library", icon: "library", color: "#8b5cf6", url: "https://elexusbooks1-4.created.app/" },
+      { title: "Elexus Study", desc: "Study resources & notes", icon: "notebook-pen", color: "#06b6d4", url: "https://elexusstudy68.mystrikingly.com/" },
+    ];
+
+    const grid = document.getElementById('links-grid');
+    links.forEach((link, i) => {
+      const delay = 0.1 + i * 0.08;
+      const card = document.createElement('a');
+      card.href = link.url;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.className = "card-link block rounded-2xl p-5 animate-in";
+      card.style.cssText = `animation-delay:${delay}s; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);`;
+      card.innerHTML = `
+        <div class="flex items-start gap-4">
+          <div class="card-icon flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" style="background:${link.color}20; border:1px solid ${link.color}40;">
+            <i data-lucide="${link.icon}" style="width:20px;height:20px;color:${link.color};"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-600 text-base mb-0.5" style="color:#f0edf6;">${link.title}</h3>
+            <p class="text-sm font-300" style="color:#8a839b;">${link.desc}</p>
+          </div>
+          <i data-lucide="external-link" class="flex-shrink-0 mt-1" style="width:14px;height:14px;color:#4a4458;"></i>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    lucide.createIcons();
+
+    // Element SDK
+    const defaultConfig = {
+      site_title: "Elexus Hub",
+      welcome_text: "All your projects and sites in one place",
+      background_color: "#0f0f1a",
+      accent_color: "#6c3fd6",
+      text_color: "#f0edf6",
+      card_color: "rgba(255,255,255,0.04)",
+      muted_color: "#8a839b",
+      font_family: "Outfit",
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('site-title').textContent = c.site_title;
+      document.getElementById('welcome-text').textContent = c.welcome_text;
+      document.getElementById('app').style.backgroundColor = c.background_color;
+
+      const font = c.font_family || defaultConfig.font_family;
+      const stack = `${font}, sans-serif`;
+      document.getElementById('app').style.fontFamily = stack;
+
+      const base = c.font_size || defaultConfig.font_size;
+      document.getElementById('site-title').style.fontSize = `${base * 2.8}px`;
+      document.getElementById('welcome-text').style.fontSize = `${base * 1.1}px`;
+
+      document.getElementById('site-title').style.color = c.text_color;
+      document.getElementById('welcome-text').style.color = c.muted_color;
+
+      document.querySelectorAll('.card-link h3').forEach(el => {
+        el.style.color = c.text_color;
+        el.style.fontFamily = stack;
+        el.style.fontSize = `${base}px`;
+      });
+      document.querySelectorAll('.card-link p').forEach(el => {
+        el.style.color = c.muted_color;
+        el.style.fontSize = `${base * 0.875}px`;
+      });
+      document.querySelectorAll('.card-link').forEach(el => {
+        el.style.background = c.card_color;
+      });
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.card_color || defaultConfig.card_color, set: (v) => { config.card_color = v; window.elementSdk.setConfig({ card_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.muted_color || defaultConfig.muted_color, set: (v) => { config.muted_color = v; window.elementSdk.setConfig({ muted_color: v }); } },
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ["site_title", config.site_title || defaultConfig.site_title],
+        ["welcome_text", config.welcome_text || defaultConfig.welcome_text],
+      ])
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e33d9dca44e7e19',t:'MTc3NDY3MTcxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
